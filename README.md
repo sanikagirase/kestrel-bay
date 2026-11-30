@@ -169,16 +169,6 @@ Every rule lives in [backend/app/cleaning/](backend/app/cleaning/), has a docstr
 - **Data is a static export** with no BlueTide sync. Reseed to refresh.
 - **No real authentication or audit trail** for who changed what.
 
-## Questions I'd email Dana
-
-1. **Duplicate PO lines.** PO-260439 and PO-260445 line 1 each appear twice in the export with the same container. One order each (as assumed), or two shipments?
-2. **Aleutian Shore lead time.** Is 28 days door to door right for the pollock?
-3. **Harbor.** What's the real rate per pallet per month, and how many cases fit on a pallet for your typical items?
-4. **Returns.** Should credits reduce demand, or stay excluded (current)?
-5. **Past-due Bien Xanh containers** (PO-260376 PAN-0709, PO-260394 SHR-2125, PO-260407 CAL-RING). What are the real ETAs? Today we assume ~Nov 30.
-6. **Bien Xanh's open POs.** With 84-day lead times, SHR-1620's PO-260443 lands ~Jan 25, not the Dec 28 on the PO. Does that match what the vendor tells you?
-7. **Bookings.** Are Marco's open orders part of normal demand (as assumed), or extra, like holiday promos?
-
 ## Next steps
 
 - **Dana:**

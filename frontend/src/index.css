@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+
+/* Colors are tokens so light/dark swap in one place. Chart series use the validated
+   reference palette (slot 1 blue, slot 2 orange); status colors are reserved for chips. */
+:root {
+  color-scheme: light;
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --surface-2: #f1f3f5;
+  --ink: #17191c;
+  --ink-2: #5c6370;
+  --line: #e3e6ea;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --accent: #1b64be;
+  --accent-ink: #ffffff;
+  --focus: #257de0;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-muted: #a9adb3;
+  --critical: #c42f30;
+  --critical-soft: #fdecec;
+  --warning: #8a5a00;
+  --warning-soft: #fff4d6;
+  --good: #006c10;
+  --good-soft: #e6f5e8;
+  --info: #1757ac;
+  --info-soft: #e7f0fc;
+  --neutral-soft: #eef0f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0f1012;
+    --surface: #191a1d;
+    --surface-2: #222428;
+    --ink: #eef0f2;
+    --ink-2: #a3a9b3;
+    --line: #2e3136;
+    --grid: #303030;
+    --axis: #474747;
+    --accent: #338ced;
+    --accent-ink: #0b0b0b;
+    --focus: #6aabf1;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-muted: #6b7078;
+    --critical: #f07070;
+    --critical-soft: #3a1c1d;
+    --warning: #f5c04a;
+    --warning-soft: #3a2f12;
+    --good: #53c556;
+    --good-soft: #17301a;
+    --info: #84b9f3;
+    --info-soft: #182a40;
+    --neutral-soft: #26292d;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1012;
+  --surface: #191a1d;
+  --surface-2: #222428;
+  --ink: #eef0f2;
+  --ink-2: #a3a9b3;
+  --line: #2e3136;
+  --grid: #303030;
+  --axis: #474747;
+  --accent: #338ced;
+  --accent-ink: #0b0b0b;
+  --focus: #6aabf1;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-muted: #6b7078;
+  --critical: #f07070;
+  --critical-soft: #3a1c1d;
+  --warning: #f5c04a;
+  --warning-soft: #3a2f12;
+  --good: #53c556;
+  --good-soft: #17301a;
+  --info: #84b9f3;
+  --info-soft: #182a40;
+  --neutral-soft: #26292d;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-neutral-soft: var(--neutral-soft);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recharts text inherits chart ink, never series colors. */
+.recharts-cartesian-axis-tick-value {
+  fill: var(--ink-2);
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

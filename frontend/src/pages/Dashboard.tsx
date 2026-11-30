@@ -101,6 +101,9 @@ export default function Dashboard() {
         )}
       </div>
 
+      {/* If the first load failed, show only the error: empty lists would wrongly say "nothing to order". */}
+      {error && !data ? null : (
+      <>
       {data && (
         <nav aria-label="Jump to" className="flex gap-2 text-sm lg:hidden">
           <a href="#order" className="flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-center font-medium">
@@ -130,6 +133,8 @@ export default function Dashboard() {
           {data && (data.expired_lots.length > 0 || data.dead_stock.length > 0) && <WriteOffs data={data} />}
         </div>
       </div>
+      </>
+      )}
     </div>
   )
 }

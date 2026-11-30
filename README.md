@@ -2,8 +2,8 @@
 
 One screen for Dana's Monday morning: **what do I need to order**, and **what am I stuck with**. Click any item to see why.
 
-- **Frontend:** `<your-app>.vercel.app` *(fill in after deploy)*
-- **API:** `<your-api>.onrender.com`, with interactive docs at `/docs` *(fill in after deploy)*
+- **Live app:** https://kestrel-bay-zeta.vercel.app
+- **API:** https://kestrel-bay-api-d23b.onrender.com, with interactive docs at [/docs](https://kestrel-bay-api-d23b.onrender.com/docs) and a health check at [/health](https://kestrel-bay-api-d23b.onrender.com/health). It's on Render's free tier, so the first request after an idle spell can take ~30–60 s while the server wakes.
 - "Today" is **Monday 2026-11-16** (`AS_OF_DATE` in [backend/app/config.py](backend/app/config.py)). The system clock is never used. The assignment brief is in [docs/ASSIGNMENT.md](docs/ASSIGNMENT.md), and the call is in [kickoff-call-transcript.md](kickoff-call-transcript.md).
 
 ## What it does

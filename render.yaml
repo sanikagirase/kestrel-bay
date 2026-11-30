@@ -5,6 +5,7 @@ services:
     name: kestrel-bay-api
     runtime: python
     plan: free
+    region: ohio # same region as the Neon database (aws us-east-2): every query is a short hop
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     # Migrations are idempotent; data is seeded once from a laptop (see README).

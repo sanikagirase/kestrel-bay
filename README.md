@@ -157,17 +157,6 @@ Every rule lives in [backend/app/cleaning/](backend/app/cleaning/), has a docstr
 - Holiday window for "normal week" estimation is Nov 16 – Jan 17.
 - The shared passcode (`APP_PASSCODE`) is not real auth.
 
-## Demo sanity checks (verified by `tests/test_api.py` against the real exports)
-
-| Check | Result |
-|---|---|
-| SHR-1620 appears with a December risk explanation | ✅ Order now, out ~Dec 22. The reason cites holiday demand (~106 cs/wk peak), "120 cs booked for Dec 14", "Vietnam 12 wks" and "80 cs on hold not counted". |
-| CRAB-SNW5 flagged because open orders ≈ all stock | ✅ Order soon, out ~Dec 9: "221 cs already booked vs 220 on hand". |
-| Chilean salmon tops "Stuck with", with Harbor cost | ✅ #1 SAL-POR6 $81,233 (Harbor ~$525/mo). #2 SAL-POR8 $43,548 (~$200/mo). Then TIL-FIL and SHR-6170. |
-| SHR-2630 / HAD-LOIN incoming not double counted | ✅ 500 cs and 200 cs, not 1,000 / 400. |
-| No ZZ, fresh, QA-HOLD or DAMAGED stock counted as sellable | ✅ Sellable stock is only NB/PVD/HCS lots plus count adjustments. SHR-1620 sellable is 480 with its 80 on hold shown separately. |
-| SHR-1620 December 2026 forecast is holiday level, not zero | ✅ 88 → 106 → 82 → 66 cs/wk (Nov 30 – Dec 21). |
-
 ## Known limitations
 
 - **One year of history.** There's no real trend, a single holiday season to learn from, and next December assumes this December's shape. Any growth must come from the trend multiplier.

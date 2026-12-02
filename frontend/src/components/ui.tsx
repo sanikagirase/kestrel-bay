@@ -2,20 +2,39 @@ import { useIsFetching } from '@tanstack/react-query'
 import { useEffect, useState, type ReactNode } from 'react'
 import type { OrderStatus, VendorRef } from '../api/types'
 
-export function Card({ title, subtitle, actions, children, className = '' }: {
+export type Tone = 'critical' | 'warning' | 'good' | 'info' | 'neutral'
+
+/** Per-tone accents for a section card: top edge, tinted header, icon badge. */
+const CARD_TONE: Partial<Record<Tone, { edge: string; header: string; badge: string }>> = {
+  critical: { edge: 'border-t-critical', header: 'bg-critical-soft', badge: 'bg-critical text-surface' },
+  warning: { edge: 'border-t-warning', header: 'bg-warning-soft', badge: 'bg-warning text-surface' },
+  info: { edge: 'border-t-info', header: 'bg-info-soft', badge: 'bg-info text-surface' },
+}
+
+export function Card({ title, subtitle, actions, children, className = '', tone, icon }: {
   title?: ReactNode
   subtitle?: ReactNode
   actions?: ReactNode
   children: ReactNode
   className?: string
+  tone?: Tone
+  icon?: ReactNode
 }) {
+  const accent = tone ? CARD_TONE[tone] : undefined
   return (
-    <section className={`rounded-xl border border-line bg-surface ${className}`}>
+    <section className={`overflow-hidden rounded-xl border border-line bg-surface ${accent ? `border-t-4 ${accent.edge}` : ''} ${className}`}>
       {(title || actions) && (
-        <header className="flex flex-wrap items-start justify-between gap-2 border-b border-line px-4 py-3">
-          <div>
-            {title && <h2 className="text-base font-semibold">{title}</h2>}
-            {subtitle && <p className="mt-0.5 text-sm text-ink-2">{subtitle}</p>}
+        <header className={`flex flex-wrap items-start justify-between gap-2 border-b border-line px-4 py-3 ${accent?.header ?? ''}`}>
+          <div className="flex min-w-0 items-start gap-3">
+            {icon && accent && (
+              <span aria-hidden="true" className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${accent.badge}`}>
+                {icon}
+              </span>
+            )}
+            <div className="min-w-0">
+              {title && <h2 className="text-base font-semibold sm:text-lg">{title}</h2>}
+              {subtitle && <p className="mt-0.5 text-sm text-ink-2">{subtitle}</p>}
+            </div>
           </div>
           {actions}
         </header>
@@ -25,7 +44,43 @@ export function Card({ title, subtitle, actions, children, className = '' }: {
   )
 }
 
-type Tone = 'critical' | 'warning' | 'good' | 'info' | 'neutral'
+const SOLID_CLASSES: Record<Tone, string> = {
+  critical: 'bg-critical text-surface',
+  warning: 'bg-warning text-surface',
+  good: 'bg-good text-surface',
+  info: 'bg-info text-surface',
+  neutral: 'bg-ink-2 text-surface',
+}
+
+/** Solid count badge for section titles, in the section's tone (stands out on the tinted header). */
+export function CountPill({ tone, children }: { tone: Tone; children: ReactNode }) {
+  return (
+    <span className={`ml-2 inline-flex min-w-6 items-center justify-center rounded-full px-2 py-0.5 align-[2px] text-xs font-bold ${SOLID_CLASSES[tone]}`}>
+      {children}
+    </span>
+  )
+}
+
+/** Left-edge stripe classes for list rows, by tone. */
+export const STRIPE: Record<Tone, string> = {
+  critical: 'border-l-critical',
+  warning: 'border-l-warning',
+  good: 'border-l-good',
+  info: 'border-l-info',
+  neutral: 'border-l-line',
+}
+
+export const CartIcon = (
+  <svg viewBox="0 0 16 16" className="h-4.5 w-4.5 fill-current">
+    <path d="M1 2h2.2l.4 2H15l-1.6 6H4.9l.3 1.5H13V13H4L2 3.5H1V2Zm4 12.25a1.25 1.25 0 1 1 2.5 0 1.25 1.25 0 0 1-2.5 0Zm6 0a1.25 1.25 0 1 1 2.5 0 1.25 1.25 0 0 1-2.5 0Z" />
+  </svg>
+)
+
+export const BoxIcon = (
+  <svg viewBox="0 0 16 16" className="h-4.5 w-4.5 fill-current">
+    <path d="M8 1 15 4.5v7L8 15l-7-3.5v-7L8 1Zm0 1.7L3.4 5 8 7.3 12.6 5 8 2.7ZM2.5 6.2v4.4l4.75 2.4V8.6L2.5 6.2Zm11 0L8.75 8.6V13l4.75-2.4V6.2Z" />
+  </svg>
+)
 
 const TONE_CLASSES: Record<Tone, string> = {
   critical: 'bg-critical-soft text-critical',

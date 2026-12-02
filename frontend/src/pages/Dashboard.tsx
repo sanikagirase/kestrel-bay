@@ -3,8 +3,13 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useDashboard } from '../api/hooks'
 import type { Dashboard as DashboardData, OrderRow, StuckRow, WriteOffRow } from '../api/types'
 import {
+  BoxIcon,
   Card,
+  CartIcon,
   Chip,
+  CountPill,
+  STRIPE,
+  type Tone,
   EmptyState,
   ErrorState,
   HandledBadge,
@@ -106,10 +111,10 @@ export default function Dashboard() {
       <>
       {data && (
         <nav aria-label="Jump to" className="flex gap-2 text-sm lg:hidden">
-          <a href="#order" className="flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-center font-medium">
+          <a href="#order" className="flex-1 rounded-lg border border-line border-l-4 border-l-critical bg-critical-soft px-3 py-2 text-center font-semibold text-critical">
             Order ({data.order_list.length})
           </a>
-          <a href="#stuck" className="flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-center font-medium">
+          <a href="#stuck" className="flex-1 rounded-lg border border-line border-l-4 border-l-warning bg-warning-soft px-3 py-2 text-center font-semibold text-warning">
             Stuck with ({data.stuck_list.length})
           </a>
         </nav>
@@ -118,14 +123,18 @@ export default function Dashboard() {
       <div className={`grid items-start gap-4 lg:grid-cols-2 ${isFetching && data ? 'opacity-70 transition-opacity' : ''}`}>
         <Card
           className="scroll-mt-4"
-          title={<span id="order">Order now / soon{data ? <span className="font-normal text-ink-2"> · {data.order_list.length}</span> : null}</span>}
+          tone="critical"
+          icon={CartIcon}
+          title={<span id="order">Order now / soon{data ? <CountPill tone="critical">{data.order_list.length}</CountPill> : null}</span>}
           subtitle="Runs out before a new order could get here (real lead times, stock on order counted)."
         >
           {isPending ? <SkeletonRows /> : <OrderList rows={data?.order_list ?? []} filtered={filtered} />}
         </Card>
         <div className="space-y-4">
           <Card
-            title={<span id="stuck" className="scroll-mt-4">Stuck with{data ? <span className="font-normal text-ink-2"> · {data.stuck_list.length}</span> : null}</span>}
+            tone="warning"
+            icon={BoxIcon}
+            title={<span id="stuck" className="scroll-mt-4">Stuck with{data ? <CountPill tone="warning">{data.stuck_list.length}</CountPill> : null}</span>}
             subtitle="Inside the 6-month line, will be by the time it sells, or way more than we need."
           >
             {isPending ? <SkeletonRows /> : <StuckList rows={data?.stuck_list ?? []} filtered={filtered} asOf={data?.as_of_date ?? ''} />}
@@ -163,6 +172,18 @@ function SummaryStrip({ data }: { data: DashboardData }) {
   )
 }
 
+function orderTone(row: OrderRow): Tone {
+  if (row.gap_only) return 'info'
+  if (row.status === 'order_now') return 'critical'
+  if (row.status === 'order_soon') return 'warning'
+  return 'neutral'
+}
+
+function stuckTone(row: StuckRow, asOf: string): Tone {
+  if (row.first_shelf_line_date && row.first_shelf_line_date <= asOf) return 'critical'
+  return 'warning'
+}
+
 function OrderList({ rows, filtered }: { rows: OrderRow[]; filtered: boolean }) {
   if (rows.length === 0) {
     return (
@@ -175,7 +196,7 @@ function OrderList({ rows, filtered }: { rows: OrderRow[]; filtered: boolean }) 
     <ul className="divide-y divide-line">
       {rows.map((row) => (
         <li key={row.item_code}>
-          <Link to={`/item/${encodeURIComponent(row.item_code)}`} className="block px-4 py-3 hover:bg-surface-2">
+          <Link to={`/item/${encodeURIComponent(row.item_code)}`} className={`block border-l-4 px-4 py-3 hover:bg-surface-2 ${STRIPE[orderTone(row)]}`}>
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-medium leading-snug">{row.description}</p>
@@ -219,7 +240,7 @@ function StuckList({ rows, filtered, asOf }: { rows: StuckRow[]; filtered: boole
     <ul className="divide-y divide-line">
       {rows.map((row) => (
         <li key={row.item_code}>
-          <Link to={`/item/${encodeURIComponent(row.item_code)}`} className="block px-4 py-3 hover:bg-surface-2">
+          <Link to={`/item/${encodeURIComponent(row.item_code)}`} className={`block border-l-4 px-4 py-3 hover:bg-surface-2 ${STRIPE[stuckTone(row, asOf)]}`}>
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-medium leading-snug">{row.description}</p>
